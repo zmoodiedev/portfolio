@@ -1,0 +1,13 @@
+# Store text files with LF line endings and check them out as LF on every OS,
+# so editors on Windows can't turn line-ending changes into whole-file diffs.
+* text=auto eol=lf
+
+# Binary assets: never touch line endings or try to diff them.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
