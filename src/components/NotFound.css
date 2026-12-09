@@ -1,0 +1,305 @@
+/* ====================
+    404 PAGE
+    Same visual language as the intro hero: cyber-space backdrop, notched
+    neon panel, scanlines, flickering corner brackets, Thunder display type.
+======================= */
+
+.nf {
+  display: flex;
+  min-height: 100svh;
+  padding: var(--space-m);
+}
+
+.nf-panel {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--space-xl) var(--space-m);
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+  box-shadow:
+    0 0 8px rgba(0, 245, 196, 0.4),
+    0 0 20px rgba(0, 245, 196, 0.15),
+    inset 0 0 8px rgba(0, 245, 196, 0.08);
+}
+
+.nf-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url('../assets/images/cyber_space.png');
+  background-position: center;
+  background-size: cover;
+}
+
+.nf-gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(21, 27, 35, 0.92) 0%,
+    rgba(21, 27, 35, 0.75) 45%,
+    rgba(21, 27, 35, 0.35) 100%
+  );
+}
+
+.nf-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.nf-corner {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.7;
+  animation: border-flicker 3s linear infinite;
+}
+
+.nf-corner--tr {
+  top: 16px;
+  right: 16px;
+  border-top: 2px solid var(--highlight-color);
+  border-right: 2px solid var(--highlight-color);
+}
+
+.nf-corner--bl {
+  bottom: 16px;
+  left: 16px;
+  border-bottom: 2px solid var(--highlight-color);
+  border-left: 2px solid var(--highlight-color);
+}
+
+/* ====================
+    CONTENT
+======================= */
+
+.nf-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  max-width: 640px;
+  text-align: center;
+}
+
+.nf-status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--secondary-color);
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(212, 89, 141, 0.4);
+  background: rgba(212, 89, 141, 0.08);
+}
+
+/* ----- Glitching 404 ----- */
+
+.nf-code {
+  position: relative;
+  font-family: var(--font-thunder), 'Thunder', sans-serif;
+  font-size: clamp(9rem, 4rem + 22vw, 18rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+  color: var(--highlight-color);
+  text-shadow:
+    0 0 0.15em rgba(0, 245, 196, 0.45),
+    0 0 0.5em rgba(0, 245, 196, 0.2);
+  animation: border-flicker 4s linear infinite;
+}
+
+.nf-code::before,
+.nf-code::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  text-shadow: none;
+  opacity: 0.8;
+}
+
+.nf-code::before {
+  color: var(--secondary-color);
+  transform: translate(-0.035em, 0);
+  mix-blend-mode: screen;
+  z-index: -1;
+  animation: nf-glitch-a 3.2s steps(1) infinite;
+}
+
+.nf-code::after {
+  color: var(--tertiary-color);
+  transform: translate(0.035em, 0);
+  mix-blend-mode: screen;
+  z-index: -1;
+  animation: nf-glitch-b 2.7s steps(1) infinite;
+}
+
+/* Mostly still, with brief slice-and-shift bursts. */
+@keyframes nf-glitch-a {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(-0.035em, 0); }
+  8%  { clip-path: inset(12% 0 64% 0); transform: translate(-0.08em, -0.01em); }
+  10% { clip-path: inset(58% 0 18% 0); transform: translate(0.05em, 0.01em); }
+  12% { clip-path: inset(0 0 0 0); transform: translate(-0.035em, 0); }
+  55% { clip-path: inset(36% 0 40% 0); transform: translate(-0.1em, 0); }
+  57% { clip-path: inset(0 0 0 0); transform: translate(-0.035em, 0); }
+}
+
+@keyframes nf-glitch-b {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0.035em, 0); }
+  20% { clip-path: inset(70% 0 6% 0); transform: translate(0.09em, 0.01em); }
+  22% { clip-path: inset(24% 0 52% 0); transform: translate(-0.05em, 0); }
+  24% { clip-path: inset(0 0 0 0); transform: translate(0.035em, 0); }
+  78% { clip-path: inset(46% 0 30% 0); transform: translate(0.1em, -0.01em); }
+  80% { clip-path: inset(0 0 0 0); transform: translate(0.035em, 0); }
+}
+
+.nf-message {
+  font-size: var(--step-lead);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--muted-color);
+  max-width: 46ch;
+  margin: 0;
+}
+
+/* ----- Terminal line ----- */
+
+.nf-terminal {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  background: rgba(13, 17, 23, 0.8);
+  border: 1px solid rgba(0, 245, 196, 0.2);
+  border-left: 2px solid var(--highlight-color);
+}
+
+.nf-prompt {
+  color: var(--highlight-color);
+}
+
+.nf-method {
+  color: var(--tertiary-color);
+  font-weight: 600;
+}
+
+.nf-path {
+  color: var(--text-color);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nf-result {
+  color: var(--secondary-color);
+  font-weight: 600;
+}
+
+.nf-cursor {
+  width: 0.55em;
+  height: 1.1em;
+  background: var(--highlight-color);
+  animation: nf-blink 1.1s steps(1) infinite;
+}
+
+@keyframes nf-blink {
+  50% { opacity: 0; }
+}
+
+/* ----- Actions ----- */
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-s);
+  margin-top: var(--space-xs);
+}
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 1.5rem;
+  color: var(--text-color);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(13, 17, 23, 0.5);
+  transition: all 0.2s ease-in-out;
+}
+
+.nf-btn:hover {
+  border-color: var(--highlight-color);
+  color: var(--highlight-color);
+}
+
+.nf-btn--primary {
+  color: var(--highlight-color);
+  border-color: rgba(0, 245, 196, 0.5);
+  box-shadow:
+    inset 0 0 0.5em 0 rgba(0, 245, 196, 0.25),
+    0 0 0.5em 0 rgba(0, 245, 196, 0.25);
+}
+
+.nf-btn--primary:hover {
+  background-color: var(--highlight-color);
+  color: var(--background-color);
+}
+
+.nf-btn:focus-visible {
+  outline: 2px solid var(--highlight-color);
+  outline-offset: 4px;
+}
+
+/* ====================
+    RESPONSIVE
+======================= */
+
+@media screen and (max-width: 600px) {
+  .nf {
+    padding: var(--space-xs);
+  }
+
+  .nf-panel {
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  }
+
+  .nf-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .nf-btn {
+    justify-content: center;
+  }
+}
