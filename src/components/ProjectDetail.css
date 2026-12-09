@@ -473,6 +473,62 @@
 }
 
 /* ====================
+    DESIGN & UX
+======================= */
+
+.pd-design-summary {
+  margin-bottom: var(--space-l);
+}
+
+.pd-design-summary p {
+  font-size: 1.1rem;
+  line-height: 2rem;
+  font-weight: 300;
+  color: var(--muted-color);
+  max-width: 78ch;
+  margin-bottom: 1.5rem;
+}
+
+.pd-design-summary p:last-child {
+  margin-bottom: 0;
+}
+
+.pd-design {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  list-style: none;
+  padding-left: 0;
+}
+
+.pd-design-item {
+  padding: 1.5rem;
+  background: var(--light-background);
+  border-top: 2px solid rgba(var(--accent), 0.4);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  transition: border-color 0.3s ease;
+}
+
+.pd-design-item:hover {
+  border-top-color: rgb(var(--accent));
+}
+
+.pd-design-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.pd-design-body {
+  font-size: 0.95rem;
+  line-height: 1.7rem;
+  font-weight: 300;
+  color: var(--muted-color);
+  margin: 0;
+}
+
+/* ====================
     ENGINEERING
 ======================= */
 
@@ -600,7 +656,8 @@
     padding: 2rem 1.5rem 2.5rem;
   }
 
-  .pd-features {
+  .pd-features,
+  .pd-design {
     grid-template-columns: 1fr;
   }
 }

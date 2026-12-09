@@ -28,87 +28,17 @@ import apfaMobile from "../assets/images/projects/apfa/mobile.jpg";
  *       { src: syftPhone, alt: "Syft recipe on a phone", device: "mobile" },
  *   ],
  *
+ * `design` (optional) renders a "Design & User Experience" section before the
+ * Engineering Highlights: a one-sentence `summary` plus `points`, each with a
+ * `title` and `body`. Keep it to design decisions visible in the shipped
+ * product.
+ *
  * The first desktop shot is shown full width, the rest in a two-column grid,
  * and mobile shots in phone frames below them. Write `alt` to describe what
  * the screen shows; `caption` is visible text and can add context.
  */
 
 const projectDetails = {
-    piggly: {
-        accent: "207, 68, 128",
-        tagline: "Budgeting, bills, and debt paydown for people who share a household.",
-        role: "Solo build",
-        type: "Personal project",
-        timeline: "Jan – Feb 2026",
-        repo: "https://github.com/zmoodiedev/piggly",
-        overview: [
-            "Piggly started as a personal itch. Budgeting tools either want a monthly subscription, want read access to my bank, or fall apart the moment two people are trying to manage the same money. I wanted something a household could share, that tracked debt paydown as a first-class thing rather than an afterthought, and that I could actually own.",
-            "It is a full budgeting app rather than a spreadsheet with a UI: bills, income, savings goals, transactions, and debts each get their own workspace, all scoped to a month you pick from a shared selector. Multiple people can join one household and see the same numbers update.",
-            "The whole app is explorable without an account. Demo mode runs against an in-memory store rather than a stubbed screenshot, so every form, chart, and modal behaves exactly as it does when signed in.",
-        ],
-        stack: [
-            {
-                group: "Frontend",
-                items: ["Next.js 16", "App Router", "React 19", "TypeScript", "Recharts", "CSS3"],
-            },
-            {
-                group: "Backend & Data",
-                items: ["Supabase", "PostgreSQL", "Row-Level Security", "NextAuth v5", "Google OAuth", "Route Handlers"],
-            },
-            {
-                group: "Platform",
-                items: ["Vercel", "PWA", "Service Worker", "date-fns"],
-            },
-        ],
-        features: [
-            {
-                title: "Household Sharing",
-                body: "Multi-user accounts with an invite flow, so partners or family members work from one shared set of numbers instead of reconciling two.",
-            },
-            {
-                title: "Debt Paydown Tracking",
-                body: "Track multiple debts with balances and payment schedules, and watch progress against each one rather than just logging the payment.",
-            },
-            {
-                title: "Bills & Income",
-                body: "Recurring bills with due dates surfaced as an upcoming-bills view on the dashboard, plus income tracking to balance against.",
-            },
-            {
-                title: "Savings Goals",
-                body: "Named goals with progress bars and an add-money flow, so putting cash aside is a deliberate action with visible payoff.",
-            },
-            {
-                title: "CSV Statement Import",
-                body: "Import a bank statement and a rules engine auto-assigns categories, then a review step lets you correct anything it guessed wrong before committing.",
-            },
-            {
-                title: "Spending Visualization",
-                body: "Recharts-driven spending over time, category breakdowns, and budget composition, so patterns are visible instead of buried in rows.",
-            },
-            {
-                title: "Month-Scoped Everything",
-                body: "A shared month context drives every view at once, so moving between months re-scopes the entire dashboard rather than each page separately.",
-            },
-            {
-                title: "Installable PWA",
-                body: "Service worker registration and an offline route mean it installs to a phone home screen and degrades gracefully without a connection.",
-            },
-        ],
-        engineering: [
-            {
-                title: "Row-level security as the isolation boundary",
-                body: "Household data separation is enforced by Postgres RLS policies in Supabase rather than by filtering in application code. A missed WHERE clause in a query can't leak another household's finances, because the database refuses to return the rows in the first place.",
-            },
-            {
-                title: "A demo mode that runs the real app",
-                body: "Rather than a video or a screenshot tour, demo mode swaps the data layer for an in-memory store while leaving every component untouched. Visitors exercise the actual UI, and there's only one set of components to maintain.",
-            },
-            {
-                title: "Rules-based import instead of manual tagging",
-                body: "A CSV parser feeds a category rules engine that pattern-matches merchant strings to categories. Bulk-importing a statement is the fast path, and the review step keeps a wrong guess from quietly corrupting a month of data.",
-            },
-        ],
-    },
 
     syft: {
         accent: "0, 245, 196",
@@ -180,6 +110,26 @@ const projectDetails = {
                 body: "Full create, edit, and delete with slugged URLs and visibility controls over what stays private and what's discoverable.",
             },
         ],
+        design: {
+            summary: [
+                "The main design goal behind Syft was to remove the distractions that make finding and managing recipes frustrating. I wanted the experience to focus on the recipes themselves rather than the content surrounding them.",
+                "Recipe imports from websites and photos produce a consistent, editable format, regardless of where the original recipe came from. Users can also share individual recipes with friends and family without requiring the recipient to create an account.",
+            ],
+            points: [
+                {
+                    title: "A warm, kitchen-friendly identity",
+                    body: "Cream backgrounds, a serif display face, and an illustrated corgi chef give Syft personality without visual noise, and there are no ads anywhere in the experience.",
+                },
+                {
+                    title: "Two ways in, one result",
+                    body: "Pasting a link and photographing a recipe card both end in the same structured, editable recipe, so fixing an imperfect import is just a normal edit rather than a separate workflow.",
+                },
+                {
+                    title: "Sharing without a sign-up wall",
+                    body: "Share links open for anyone, account or not, so sending a recipe to a friend never turns into a pitch to join the app.",
+                },
+            ],
+        },
         engineering: [
             {
                 title: "Scraping sites that don't want to be scraped",
@@ -266,6 +216,27 @@ const projectDetails = {
                 body: "English, French, Spanish, Filipino, and Ukrainian — cookie-based with no URL segments, plus a sync script that diffs and fills missing keys.",
             },
         ],
+        design: {
+            summary: [
+                "The platform needed to accommodate two very different audiences: families registering for programs and staff responsible for managing them.",
+                "For families, I focused on making programs easy to find and registration straightforward. Multiple calendar views, program filters, multilingual support, and guest registration give users flexibility in how they interact with the platform.",
+                "For staff, the priority was reducing manual administrative work and dependence on a developer. The admin dashboard provides control over events, registration forms, capacity, waitlists, and participant information through a centralized interface.",
+            ],
+            points: [
+                {
+                    title: "Browse by what or by when",
+                    body: "Card, calendar, and list views share one set of filters, and every program is color-coded by its area, so families can scan for the right kind of program or for a date that works.",
+                },
+                {
+                    title: "No forced accounts",
+                    body: "Guests can register for anything, and parents who choose to create an account get their children's details filled in automatically on every future sign-up.",
+                },
+                {
+                    title: "Staff who don't need a developer",
+                    body: "Creating events, building intake forms, and exporting registrations are all self-serve in the admin dashboard, with in-app help, so day-to-day changes never wait on a support request.",
+                },
+            ],
+        },
         engineering: [
             {
                 title: "Race-safe capacity at the database layer",

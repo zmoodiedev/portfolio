@@ -3,7 +3,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import './ProjectDetail.css';
 
-/* Inline SVGs rather than FontAwesome so this stays a server component. */
 
 const ArrowLeftIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -23,8 +22,6 @@ const GithubIcon = () => (
     </svg>
 );
 
-/* A screenshot links to its full-size file so detail stays legible on small
-   screens; desktop shots get browser chrome, mobile shots a phone bezel. */
 const Screenshot = ({ shot, host, sizes }) => {
     const isMobile = shot.device === 'mobile';
 
@@ -215,6 +212,30 @@ const ProjectDetail = ({ project, details, prev, next }) => {
                     ))}
                 </ul>
             </section>
+
+            {/* ==================== DESIGN & UX ==================== */}
+            {details.design && (
+                <section className="pd-section reveal">
+                    <h2 className="pd-heading">
+                        <span className="pd-heading-mark" />Design &amp; User Experience
+                    </h2>
+                    <div className="pd-design-summary">
+                        {/* Accepts one string or an array of paragraphs; blank
+                            entries are skipped rather than rendered as gaps. */}
+                        {[].concat(details.design.summary).filter(Boolean).map((para, i) => (
+                            <p key={i}>{para}</p>
+                        ))}
+                    </div>
+                    <ul className="pd-design">
+                        {details.design.points.map((point) => (
+                            <li key={point.title} className="pd-design-item">
+                                <h3 className="pd-design-title">{point.title}</h3>
+                                <p className="pd-design-body">{point.body}</p>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
 
             {/* ==================== ENGINEERING ==================== */}
             <section className="pd-section reveal">
