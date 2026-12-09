@@ -1,17 +1,27 @@
 import Script from "next/script";
-import { Geist } from "next/font/google";
+import { Barlow, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
 const GA_ID = "G-MXJF4Y2JQ6";
 
-const geist = Geist({
+/* Slightly condensed and industrial, so it reads as a quieter relative of
+   the Thunder display face rather than a generic grotesk. Barlow isn't a
+   variable font, so every weight the styles use must be listed. */
+const body = Barlow({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });
 
-const thunder = localFont({
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const display = localFont({
   src: [
     {
       path: "../src/assets/fonts/Thunder-Bold.woff",
@@ -29,7 +39,7 @@ const thunder = localFont({
       style: "normal",
     },
   ],
-  variable: "--font-thunder",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -61,7 +71,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geist.variable} ${thunder.variable}`}>
+    <html lang="en" className={`${body.variable} ${geistMono.variable} ${display.variable}`}>
       <head>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}

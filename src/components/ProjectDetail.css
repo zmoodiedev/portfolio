@@ -91,7 +91,7 @@
 }
 
 .pd-brand {
-  font-family: var(--font-thunder), 'Thunder', sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: 1.4rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -145,7 +145,7 @@
 }
 
 .pd-title {
-  font-family: var(--font-thunder), 'Thunder', sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(2.8rem, 1.6rem + 5vw, 5rem);
   font-weight: 900;
   line-height: 1;
@@ -491,7 +491,7 @@
 }
 
 .pd-eng-num {
-  font-family: var(--font-thunder), 'Thunder', sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(2rem, 1.7rem + 1.2vw, 2.6rem);
   font-weight: 900;
   line-height: 1;
@@ -542,7 +542,7 @@
 }
 
 .pd-pager-name {
-  font-family: var(--font-thunder), 'Thunder', sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
   font-weight: 700;
   text-transform: uppercase;

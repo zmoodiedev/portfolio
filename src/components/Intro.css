@@ -1,9 +1,12 @@
 /* The hero is the one section that still fills the viewport. svh rather than
-   vh so the mobile URL bar collapsing doesn't change its height mid-scroll. */
+   vh so the mobile URL bar collapsing doesn't change its height mid-scroll.
+   Scanlines, corners, chip, glitch and buttons come from the shared neon
+   primitives in globals.css. */
 #intro {
   display: flex;
   align-items: center;
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   min-height: 100svh;
   clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
@@ -16,59 +19,14 @@
 /* Background image */
 #intro::after {
   content: "";
-  width: 100%;
-  height: 100%;
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+  z-index: -1;
   background-image: url('../assets/images/cyber_space.png');
   background-position: center;
   background-size: cover;
-  opacity: 1;
-  z-index: -1;
 }
 
-/* Section-level scanlines */
-.intro-scanlines {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.03) 0px,
-    rgba(255, 255, 255, 0.03) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-}
-
-/* Section-level corner brackets */
-.intro-corner {
-  position: absolute;
-  width: 32px;
-  height: 32px;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0.7;
-  animation: border-flicker 3s linear infinite;
-}
-
-.intro-corner--tr {
-  top: 16px;
-  right: 16px;
-  border-top: 2px solid var(--highlight-color);
-  border-right: 2px solid var(--highlight-color);
-}
-
-.intro-corner--bl {
-  bottom: 16px;
-  left: 16px;
-  border-bottom: 2px solid var(--highlight-color);
-  border-left: 2px solid var(--highlight-color);
-}
-
-/* Gradient overlay — dark on text side, transparent on image side */
 .intro-gradient {
   position: absolute;
   inset: 0;
@@ -77,50 +35,115 @@
 }
 
 /* ====================
-    TEXT STYLES
+    TEXT
 ======================= */
 
 #introText {
   position: relative;
   z-index: 3;
-  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+  max-width: 640px;
 }
 
 #introText h1 {
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
+  margin: 0;
+}
+
+#introText h1 .highlight {
+  letter-spacing: 0.02em;
 }
 
 #introText .intro-role {
-  line-height: 1.3;
-  font-size: var(--step-h3);
-  font-weight: 300;
-  letter-spacing: .15rem;
-  margin-bottom: var(--space-l);
-}
-
-#introText a.view-portfolio {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  width: max-content;
-  gap: .8rem;
-  transition: all .2s ease-in-out;
+  gap: 0.75rem;
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.2rem);
+  letter-spacing: 0.04em;
+  color: var(--text-color);
 }
 
-#introText a.view-portfolio .bolt {
-  width: 2rem;
-  height: 2rem;
+#introText .intro-lede {
+  margin: 0;
+  max-width: 46ch;
+  font-size: var(--step-lead);
+  font-weight: 300;
+  line-height: 1.6;
+  color: hsl(0, 0%, 78%);
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-2xs);
+}
+
+.intro-actions .bolt {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* ====================
+    SCROLL CUE
+======================= */
+
+.intro-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  transform: translateX(-50%);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted-color);
+  transition: color 0.2s ease;
+}
+
+.intro-scroll:hover {
   color: var(--highlight-color);
-  animation: border-flicker 1s linear infinite;
 }
 
-#introText a.view-portfolio:hover {
-  font-size: 1.2rem;
+.intro-scroll-line {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
 }
 
-#introText a.view-portfolio:hover .bolt {
-  color: var(--secondary-color);
-  animation: none;
+.intro-scroll-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 100%;
+  height: 40%;
+  background: var(--highlight-color);
+  box-shadow: 0 0 6px var(--highlight-color);
+  animation: intro-scroll-drop 1.8s ease-in-out infinite;
+}
+
+@keyframes intro-scroll-drop {
+  to { top: 100%; }
+}
+
+.intro-scroll:focus-visible,
+#introText a:focus-visible {
+  outline: 2px solid var(--highlight-color);
+  outline-offset: 4px;
 }
 
 /* ====================
@@ -131,8 +154,9 @@
   .intro-gradient {
     background: linear-gradient(
       to right,
-      var(--light-background) 30%,
-      transparent 70%
+      var(--light-background) 25%,
+      rgba(21, 27, 35, 0.6) 50%,
+      transparent 75%
     );
   }
 }
@@ -150,16 +174,58 @@
   .intro-gradient {
     background: linear-gradient(
       to top,
-      var(--light-background) 30%,
-      transparent 70%
+      var(--light-background) 35%,
+      rgba(21, 27, 35, 0.7) 65%,
+      transparent 100%
     );
   }
 
   #introText {
+    align-items: center;
     text-align: center;
   }
 
-  #introText a.view-portfolio {
-    margin: 0 auto;
+  /* Let the role wrap as text so the prompt and cursor stay attached. */
+  #introText .intro-role {
+    display: block;
+  }
+
+  #introText .intro-role .terminal-prompt {
+    margin-right: 0.5rem;
+  }
+
+  #introText .intro-role .terminal-cursor {
+    display: inline-block;
+    margin-left: 0.5rem;
+    vertical-align: -0.15em;
+  }
+
+  .intro-actions {
+    justify-content: center;
+  }
+
+  .intro-scroll {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #introText .intro-role {
+    font-size: 0.85rem;
+    letter-spacing: 0;
+  }
+
+  #introText .intro-role .terminal-prompt {
+    margin-right: 0.35rem;
+  }
+
+  #introText .intro-role .terminal-cursor {
+    margin-left: 0.35rem;
+  }
+
+  .intro-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
   }
 }

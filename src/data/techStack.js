@@ -1,68 +1,39 @@
-import ReactLogo from "../assets/logos/react_logo.svg";
-import NextLogo from "../assets/logos/nextjs_logo.svg";
-import JsLogo from "../assets/logos/js_logo.svg";
-import Html5Logo from "../assets/logos/html5_logo.svg";
-import Css3Logo from "../assets/logos/css3_logo.svg";
-import NodeLogo from "../assets/logos/node_logo.svg";
-import ExpressLogo from "../assets/logos/express_logo.svg";
-import PythonLogo from "../assets/logos/python_logo.svg";
-import MongoLogo from "../assets/logos/mongodb_logo.svg";
-import FirebaseLogo from "../assets/logos/firebase_logo.svg";
-import GitLogo from "../assets/logos/git_logo.svg";
-
 /**
- * Bento layout: `area` maps to a grid-area name in TechStack.css.
- * The GitHub SVGs in assets/logos are unusable — both declare a
- * 1024x1024 viewBox around a 16x16 path — so Git stands in for tooling.
+ * Skills section content. Mirrors the skills list on the resume, so keep the
+ * two in step: groups and items render in the order written here.
  */
 
-const techStack = [
+const skillGroups = [
     {
-        area: "frontend",
-        title: "Frontend",
-        items: [
-            { name: "React", logo: ReactLogo },
-            { name: "Next.js", logo: NextLogo },
-            { name: "JavaScript", logo: JsLogo },
-            { name: "HTML5", logo: Html5Logo },
-            { name: "CSS3", logo: Css3Logo },
-        ],
+        id: "frontend",
+        title: "Front-End",
+        items: ["React", "Next.js", "Angular", "JavaScript", "TypeScript", "HTML5", "CSS3"],
     },
     {
-        area: "backend",
-        title: "Backend",
-        items: [
-            { name: "Node.js", logo: NodeLogo },
-            { name: "Express", logo: ExpressLogo },
-            { name: "Python", logo: PythonLogo },
-        ],
+        id: "ux",
+        title: "UX & Interaction Design",
+        items: ["Usability testing", "Wireframing", "Interactive prototyping", "Figma"],
     },
     {
-        area: "data",
-        title: "Data",
-        items: [
-            { name: "MongoDB", logo: MongoLogo },
-            { name: "Firebase", logo: FirebaseLogo },
-        ],
+        id: "a11y",
+        title: "Accessibility",
+        items: ["WCAG standards", "Accessible interface design", "Responsive design"],
     },
     {
-        area: "tooling",
-        title: "Tooling",
-        items: [
-            { name: "Git", logo: GitLogo },
-        ],
+        id: "design-systems",
+        title: "Design Systems",
+        items: ["Component libraries", "Reusable UI patterns", "Bootstrap", "Tailwind", "Sass"],
+    },
+    {
+        id: "ai",
+        title: "AI-Assisted Development",
+        items: ["Claude Code", "Prompt engineering", "Design-to-code workflows", "AI-assisted prototyping"],
+    },
+    {
+        id: "collab",
+        title: "Collaboration & Tools",
+        items: ["Design presentations", "Stakeholder collaboration", "Git", "GitHub", "Vercel"],
     },
 ];
 
-/* No logo assets for these, so they render as text chips. */
-export const alsoWorkingWith = [
-    "TypeScript",
-    "Tailwind CSS",
-    "Supabase",
-    "PostgreSQL",
-    "Stripe",
-    "Jest",
-    "Vercel",
-];
-
-export default techStack;
+export default skillGroups;

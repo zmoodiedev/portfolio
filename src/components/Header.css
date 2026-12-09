@@ -26,3 +26,66 @@ header.scrolled {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding-block: 1.25rem;
 }
+
+header {
+  justify-content: space-between;
+}
+
+/* ====================
+    BRAND
+======================= */
+
+.brand {
+  position: relative;
+  z-index: 2; /* stays above the open mobile menu */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--highlight-color);
+  border: 1px solid rgba(0, 245, 196, 0.5);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  box-shadow:
+    inset 0 0 0.5em rgba(0, 245, 196, 0.25),
+    0 0 0.5em rgba(0, 245, 196, 0.2);
+  transition: all 0.2s ease-in-out;
+}
+
+.brand-name {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.2s ease-in-out;
+}
+
+.brand:hover .brand-mark {
+  background: var(--highlight-color);
+  color: var(--background-color);
+}
+
+.brand:hover .brand-name {
+  color: var(--highlight-color);
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--highlight-color);
+  outline-offset: 4px;
+}
+
+@media screen and (max-width: 480px) {
+  .brand-name {
+    display: none;
+  }
+}

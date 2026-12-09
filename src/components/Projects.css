@@ -210,7 +210,7 @@
 .project-name {
   color: var(--text-color);
   font-size: clamp(2rem, 1.6rem + 1.6vw, 2.8rem);
-  font-family: var(--font-thunder), 'Thunder', sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-weight: 400;
   line-height: 1.1;
   margin: 0;
@@ -305,9 +305,14 @@
     clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   }
 
+  /* min-height: 100% from the desktop rule made the image fill the whole
+     stacked card and clip the info panel out of view. */
   .project-image-panel {
     width: 100%;
+    min-width: 100%;
+    min-height: 0;
     height: 180px;
+    flex-shrink: 0;
   }
 
   .project-image-gradient {

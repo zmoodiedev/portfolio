@@ -1,10 +1,10 @@
 /* ====================
-    TECH STACK — BENTO GRID
+    SKILLS & TOOLS
+    Six resume groups as notched cards of text tags, in the same terminal
+    language as the rest of the page.
 ======================= */
 
-/* The tinted panel spans the full section; only the content inside is capped.
-   Putting max-width and background-color on the same element left the tint
-   stopping dead at 1440px with darker gutters either side. */
+/* The tinted panel spans the full section; only the content inside is capped. */
 #tech {
   position: relative;
   background-color: var(--light-background);
@@ -16,207 +16,136 @@
   margin: 0 auto;
 }
 
-.tech-bento {
+.skills-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-areas:
-    "frontend frontend backend backend"
-    "frontend frontend data    tooling"
-    "also     also     also    also";
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.2rem;
+  list-style: none;
+  padding: 0;
 }
-
-.tech-card--frontend { grid-area: frontend; }
-.tech-card--backend  { grid-area: backend; }
-.tech-card--data     { grid-area: data; }
-.tech-card--tooling  { grid-area: tooling; }
-.tech-card--also     { grid-area: also; }
 
 /* ====================
     CARD
 ======================= */
 
-.tech-card {
+.skill-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
-  padding: 1.5rem;
+  gap: 1.25rem;
+  padding: 1.5rem 1.5rem 1.75rem;
   background: var(--background-color);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 2px solid rgba(0, 245, 196, 0.35);
   clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.tech-card:hover {
+.skill-card:hover {
   border-color: rgba(0, 245, 196, 0.35);
+  border-top-color: var(--highlight-color);
   box-shadow:
     0 0 8px rgba(0, 245, 196, 0.15),
     inset 0 0 8px rgba(0, 245, 196, 0.05);
 }
 
-.tech-corner {
+.skill-corner {
   position: absolute;
+  right: 10px;
+  bottom: 10px;
   width: 16px;
   height: 16px;
+  border-right: 2px solid var(--highlight-color);
+  border-bottom: 2px solid var(--highlight-color);
   pointer-events: none;
   opacity: 0;
-  color: var(--highlight-color);
   transition: opacity 0.3s ease;
 }
 
-.tech-corner--tr {
-  top: 10px;
-  right: 10px;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
-}
-
-.tech-card:hover .tech-corner {
+.skill-card:hover .skill-corner {
   opacity: 0.8;
 }
 
-.tech-card-title {
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--muted-color);
-}
-
-/* ====================
-    LOGO ITEMS
-======================= */
-
-.tech-items {
+.skill-card-head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 2rem;
-  align-content: center;
-  flex: 1;
+  align-items: baseline;
+  gap: 0.75rem;
 }
 
-.tech-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  width: 72px;
-}
-
-/* Frontend spans two grid rows, so a single line of five logos left large
-   empty bands above and below. Three across fills the tall card as 3 + 2. */
-.tech-card--frontend .tech-items {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  justify-items: center;
-  gap: 2rem 1rem;
-}
-
-.tech-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-}
-
-/* Brand logos are wildly different colours, so they read as one set in
-   greyscale and only bloom into full colour on hover. */
-.tech-logo img {
-  width: auto;
-  height: 100%;
-  max-width: 40px;
-  object-fit: contain;
-  filter: grayscale(1) brightness(1.6);
-  opacity: 0.75;
-  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
-}
-
-.tech-item:hover .tech-logo img {
-  filter: none;
-  opacity: 1;
-  transform: translateY(-3px) scale(1.08);
-}
-
-.tech-name {
+.skill-index {
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--muted-color);
-  text-align: center;
+  font-weight: 600;
+  color: var(--highlight-color);
+}
+
+.skill-title {
+  flex: 1;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.6rem, 1.4rem + 0.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--text-color);
   transition: color 0.3s ease;
 }
 
-.tech-item:hover .tech-name {
-  color: var(--text-color);
+.skill-card:hover .skill-title {
+  color: var(--highlight-color);
+}
+
+.skill-count {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted-color);
 }
 
 /* ====================
-    TEXT CHIPS
+    TAGS
 ======================= */
 
-.tech-card--also {
-  flex-direction: row;
-  align-items: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.tech-chips {
+.skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
 }
 
-.tech-chip {
-  font-size: 0.85rem;
-  padding: 0.35rem 0.85rem;
-  color: var(--muted-color);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: all 0.2s ease-in-out;
+.skill-tag {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  padding: 0.4rem 0.75rem;
+  color: hsl(0, 0%, 82%);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.tech-chip:hover {
+.skill-tag:hover {
   border-color: var(--highlight-color);
   color: var(--highlight-color);
 }
 
 /* ====================
-    RESPONSIVE — TABLET
+    RESPONSIVE
 ======================= */
 
-@media screen and (max-width: 991px) {
-  .tech-bento {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-areas:
-      "frontend frontend"
-      "backend  backend"
-      "data     tooling"
-      "also     also";
+@media screen and (max-width: 1100px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* ====================
-    RESPONSIVE — MOBILE
-======================= */
-
-@media screen and (max-width: 600px) {
-  .tech-bento {
+@media screen and (max-width: 640px) {
+  .skills-grid {
     grid-template-columns: 1fr;
-    grid-template-areas:
-      "frontend"
-      "backend"
-      "data"
-      "tooling"
-      "also";
   }
 
-  .tech-items {
-    gap: 1.2rem 1.5rem;
-  }
-
-  .tech-card--also {
-    flex-direction: column;
-    align-items: flex-start;
+  .skill-card {
     gap: 1rem;
+    padding: 1.25rem;
   }
 }

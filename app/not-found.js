@@ -17,18 +17,18 @@ const ArrowLeftIcon = () => (
 export default function NotFound() {
     return (
         <main className="nf" id="main-content" tabIndex={-1}>
-            <section className="nf-panel" aria-labelledby="nf-title">
-                <div className="nf-scanlines" />
+            <section className="nf-panel neon-panel neon-panel--space" aria-labelledby="nf-title">
+                <div className="fx-scanlines" />
                 <div className="nf-gradient" />
-                <div className="nf-corner nf-corner--tr" />
-                <div className="nf-corner nf-corner--bl" />
+                <div className="fx-corner fx-corner--tr" />
+                <div className="fx-corner fx-corner--bl" />
 
                 <div className="nf-content">
-                    <span className="nf-status">Error · Signal Lost</span>
+                    <span className="status-chip status-chip--pink">Error · Signal Lost</span>
 
-                    {/* The two pseudo-element copies are decorative glitch layers;
+                    {/* The glitch layers are decorative pseudo-elements;
                         screen readers get the plain heading text. */}
-                    <h1 className="nf-code" id="nf-title" data-text="404">
+                    <h1 className="nf-code glitch" id="nf-title" data-text="404">
                         404<span className="sr-only"> — page not found</span>
                     </h1>
 
@@ -40,11 +40,11 @@ export default function NotFound() {
                     <RequestedPath />
 
                     <nav className="nf-actions" aria-label="Recovery links">
-                        <Link href="/" className="nf-btn nf-btn--primary">
+                        <Link href="/" className="btn-neon btn-neon--primary">
                             <ArrowLeftIcon /> Back to Home
                         </Link>
-                        <Link href="/#projects" className="nf-btn">View Projects</Link>
-                        <Link href="/#contactme" className="nf-btn">Get in Touch</Link>
+                        <Link href="/#projects" className="btn-neon">View Projects</Link>
+                        <Link href="/#contactme" className="btn-neon">Get in Touch</Link>
                     </nav>
                 </div>
             </section>

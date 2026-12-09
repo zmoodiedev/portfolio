@@ -4,12 +4,13 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import projectList from '../data/projectList';
+import SectionHead from './SectionHead';
 import './Projects.css';
 
 const Projects = () => {
     return (
         <>
-            <h2 className="reveal">Projects</h2>
+            <SectionHead index="03" label="work" title="Selected" accent="Projects" className="reveal" />
             {/* .reveal sits on the wrapper, not the cards: a filled scroll
                 animation would win over .project:hover's transform. */}
             <div className="projects-wrap reveal">

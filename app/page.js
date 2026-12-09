@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Header from "../src/components/Header";
 import MainContent from "../src/components/MainContent";
+import Footer from "../src/components/Footer";
 
 export default function Home() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -60,7 +61,7 @@ export default function Home() {
   const navItems = [
     { id: 1, name: "Intro", path: "intro" },
     { id: 2, name: "About Me", path: "aboutme" },
-    { id: 3, name: "Tech", path: "tech" },
+    { id: 3, name: "Skills", path: "tech" },
     { id: 4, name: "Projects", path: "projects" },
     { id: 5, name: "Contact Me", path: "contactme" },
   ];
@@ -69,6 +70,7 @@ export default function Home() {
     <div className="main-container">
       <Header activeIndex={activeIndex} navItems={navItems} />
       <MainContent sectionRefs={sectionRefs} />
+      <Footer />
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './Navbar';
 import NavBtn from './NavBtn';
+import { scrollToElement } from '../utils/scroll';
 import './Header.css';
 
 const Header = ({ activeIndex, navItems }) => {
@@ -25,8 +26,17 @@ const Header = ({ activeIndex, navItems }) => {
         setIsNavActive(false);
     }
 
+    const goHome = (event) => {
+        event.preventDefault();
+        closeNav();
+        scrollToElement(document.getElementById('intro'));
+    };
+
     return (
         <header className={isScrolled ? 'scrolled' : ''}>
+            <a href="#intro" className="brand" onClick={goHome} aria-label="Zach Moodie, back to top">
+                <span className="brand-mark" aria-hidden="true">ZM</span>
+            </a>
             <Navbar
                 isActive={isNavActive}
                 activeIndex={activeIndex}

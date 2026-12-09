@@ -1,57 +1,87 @@
+/* Panel, chip, glitch, terminal and button styles come from the shared
+   neon primitives in globals.css. */
+
 #contactme {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  position: relative;
   max-width: 1440px;
   margin: 0 auto;
 }
 
-.contact-wrap {
+.contact-panel {
   display: flex;
-  gap: 4rem;
-  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(3rem, 2rem + 5vw, 7rem) var(--space-m);
 }
 
-.contact-text {
-  flex: 1;
-
-  & p {
-    margin-bottom: 0;
-  }
+.contact-gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Flat panel with a faint teal bloom behind the heading, in place of
+     the space backdrop the hero and 404 use. */
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(0, 245, 196, 0.08) 0%, transparent 60%),
+    var(--light-background);
 }
 
-.contact-links {
-  flex: 1;
+.contact-content {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-}
-
-.contact-item {
-  display: flex;
   align-items: center;
-  gap: 1rem;
-  font-size: 1.1rem;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: var(--highlight-color);
-  }
-
-  & svg {
-    width: 1.5rem;
-    font-size: 1.5rem;
-  }
+  gap: var(--space-m);
+  max-width: 720px;
+  text-align: center;
 }
 
-@media screen and (max-width: 768px) {
-  .contact-wrap {
-    flex-direction: column;
-    text-align: center;
-  }
+.contact-content .section-kicker::after {
+  display: none;
+}
 
-  .contact-item {
-    justify-content: center;
+.contact-title {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(3.5rem, 2rem + 7vw, 8rem);
+  font-weight: 800;
+  line-height: 0.88;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.contact-message {
+  margin: 0;
+  max-width: 48ch;
+  font-size: var(--step-lead);
+  font-weight: 300;
+  line-height: 1.6;
+  color: hsl(0, 0%, 72%);
+}
+
+.contact-terminal {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-terminal:hover {
+  border-color: rgba(0, 245, 196, 0.6);
+  box-shadow: 0 0 12px rgba(0, 245, 196, 0.2);
+}
+
+.contact-terminal:focus-visible {
+  outline: 2px solid var(--highlight-color);
+  outline-offset: 4px;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-s);
+  margin-top: var(--space-2xs);
+}
+
+@media screen and (max-width: 600px) {
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
   }
 }

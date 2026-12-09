@@ -1,50 +1,36 @@
 "use client";
 
 import React from 'react';
-import Image from 'next/image';
-import techStack, { alsoWorkingWith } from '../data/techStack';
+import skillGroups from '../data/techStack';
+import SectionHead from './SectionHead';
 import './TechStack.css';
 
 const TechStack = () => {
     return (
         <div className="tech-inner">
-            <h2 className="reveal">Tech Stack</h2>
-            <div className="tech-bento">
-                {techStack.map((group) => (
-                    <div
-                        key={group.area}
-                        className={`tech-card tech-card--${group.area} reveal`}
-                    >
-                        <div className="tech-corner tech-corner--tr" />
-                        <span className="tech-card-title">{group.title}</span>
-                        <ul className="tech-items">
+            <SectionHead index="02" label="skills" title="Skills &" accent="Tools" className="reveal" />
+
+            <ul className="skills-grid reveal">
+                {skillGroups.map((group, i) => (
+                    <li key={group.id} className="skill-card">
+                        <div className="skill-corner" aria-hidden="true" />
+                        <div className="skill-card-head">
+                            <span className="skill-index" aria-hidden="true">
+                                {String(i + 1).padStart(2, '0')}
+                            </span>
+                            <h3 className="skill-title">{group.title}</h3>
+                            <span className="skill-count" aria-hidden="true">
+                                [{group.items.length}]
+                            </span>
+                        </div>
+                        <ul className="skill-tags" aria-label={`${group.title} skills`}>
                             {group.items.map((item) => (
-                                <li key={item.name} className="tech-item">
-                                    <span className="tech-logo">
-                                        <Image
-                                            src={item.logo}
-                                            alt=""
-                                            width={40}
-                                            height={40}
-                                            unoptimized
-                                        />
-                                    </span>
-                                    <span className="tech-name">{item.name}</span>
-                                </li>
+                                <li key={item} className="skill-tag">{item}</li>
                             ))}
                         </ul>
-                    </div>
+                    </li>
                 ))}
-
-                <div className="tech-card tech-card--also reveal">
-                    <span className="tech-card-title">Also Working With</span>
-                    <ul className="tech-chips">
-                        {alsoWorkingWith.map((name) => (
-                            <li key={name} className="tech-chip">{name}</li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
+            </ul>
         </div>
     );
 };

@@ -11,7 +11,7 @@ const Navbar = ({ isActive, activeIndex, navItems, closeNav }) => {
     const handleNavItemClick = (event) => {
         event.preventDefault();
         closeNav();
-        const targetId = event.target.getAttribute('href').slice(1);
+        const targetId = event.currentTarget.getAttribute('href').slice(1);
         const targetElement = document.getElementById(targetId);
         scrollToElement(targetElement);
     };
@@ -25,8 +25,9 @@ const Navbar = ({ isActive, activeIndex, navItems, closeNav }) => {
                         key={item.id}
                         className={`nav-item ${item.path} ${activeIndex === index ? 'active' : ''}`}
                     >
-                        <a href={`#${item.path}`} onClick={handleNavItemClick}>
-                        {item.name}
+                        <a href={`#${item.path}`} onClick={handleNavItemClick} aria-current={activeIndex === index ? 'location' : undefined}>
+                            <span className="nav-index" aria-hidden="true">{String(index).padStart(2, '0')}</span>
+                            {item.name}
                         </a>
                     </li>
                     ))}
