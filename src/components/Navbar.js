@@ -18,7 +18,7 @@ const Navbar = ({ isActive, activeIndex, navItems, closeNav }) => {
     };
 
     return (
-        <div className={`nav-wrap ${isActive ? 'active' : ''}`}>
+        <div id="site-menu" className={`nav-wrap ${isActive ? 'active' : ''}`}>
             <nav id="mainNav" className={isActive ? 'active' : ''}>
                 <ul>
                     {navItems.map((item, index) => (

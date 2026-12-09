@@ -80,55 +80,63 @@
 
   /* ----- Burger Menu ----- */
 
+  /* Sits before the menu in the DOM (for Tab order), so it needs its own
+     stacking to stay above the open menu panel. */
   #navBtn {
-    display: block;
-    
-    & label {
-      display:flex;
-      flex-direction:column;
-      width:40px;
-      cursor:pointer;
-      
-      & span{
-        background: var(--highlight-color);
-        border-radius:10px;
-        height:6px;
-        margin: 4px 0;
-        transition: .4s  cubic-bezier(0.68, -0.6, 0.32, 1.6);
-      
-        &:nth-of-type(1){
-          width:50%;  
-        }
-    
-        &:nth-of-type(2){
-          width:100%;
-        }
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    width: 40px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
 
-        &:nth-of-type(3){
-          width:70%;
-        }
-      }
+    & span {
+      display: block;
+      background: var(--highlight-color);
+      border-radius: 10px;
+      height: 6px;
+      margin: 4px 0;
+      transition: .4s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+
+      &:nth-of-type(1) { width: 50%; }
+      &:nth-of-type(2) { width: 100%; }
+      &:nth-of-type(3) { width: 70%; }
     }
 
-    & input[type="checkbox"] {
-      display:none;
-      
-      &:checked ~ span:nth-of-type(1) {
-        transform-origin:center;
-        transform:rotatez(45deg) translate(8px, 0)
-      }
-    
-      &:checked ~ span:nth-of-type(2) {
-        transform-origin:top;
-        transform:rotatez(-45deg)
-      }
-
-      &:checked ~ span:nth-of-type(3) {
-        transform-origin:center;
-        width:50%;
-        transform: translate(20px,-8px) rotatez(45deg);
-      }
+    &[aria-expanded="true"] span:nth-of-type(1) {
+      transform-origin: center;
+      transform: rotatez(45deg) translate(8px, 0);
     }
+
+    &[aria-expanded="true"] span:nth-of-type(2) {
+      transform-origin: top;
+      transform: rotatez(-45deg);
+    }
+
+    &[aria-expanded="true"] span:nth-of-type(3) {
+      transform-origin: center;
+      width: 50%;
+      transform: translate(20px, -8px) rotatez(45deg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--highlight-color);
+      outline-offset: 6px;
+    }
+  }
+
+  /* Closed: hidden from keyboard and screen readers, not just moved
+     off-screen, so Tab skips the links entirely. visibility switches after
+     the close animation and immediately on open. */
+  .nav-wrap {
+    visibility: hidden;
+  }
+
+  .nav-wrap.active {
+    visibility: visible;
   }
 
   .nav-wrap {
@@ -139,7 +147,7 @@
     left: 0;
     padding: 0 2rem;
     background-color: var(--background-color);
-    transition: all .3s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+    transition: all .3s cubic-bezier(0.68, -0.6, 0.32, 1.6), visibility 0s linear .3s;
 
     & #mainNav,
     #socialNav {
@@ -166,6 +174,7 @@
   
 
   .nav-wrap.active {
+    transition: all .3s cubic-bezier(0.68, -0.6, 0.32, 1.6), visibility 0s;
     display: flex;
     flex-direction: column;
     justify-content: space-between;

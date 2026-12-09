@@ -1,23 +1,25 @@
 "use client";
 
-import React from 'react';
+import React, { forwardRef } from 'react';
 
-const NavBtn = ({ toggleNav, isActive }) => {
-    return (
-        <div id="navBtn">
-            <label htmlFor="brgr">
-                <input
-                    type="checkbox"
-                    id="brgr"
-                    checked={isActive}
-                    onChange={toggleNav}
-                />
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-        </div>
-    )
-}
+/* A real <button> so it is focusable and operable with Enter/Space; the old
+   label-wrapped hidden checkbox never received keyboard focus. */
+const NavBtn = forwardRef(({ toggleNav, isActive }, ref) => (
+    <button
+        ref={ref}
+        type="button"
+        id="navBtn"
+        aria-expanded={isActive}
+        aria-controls="site-menu"
+        aria-label={isActive ? 'Close menu' : 'Open menu'}
+        onClick={toggleNav}
+    >
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+    </button>
+));
+
+NavBtn.displayName = 'NavBtn';
 
 export default NavBtn;
