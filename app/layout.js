@@ -53,10 +53,12 @@ export const metadata = {
     siteName: "Zach Moodie",
     locale: "en_US",
     url: "https://www.zachmoodie.com",
-    images: ["/zmoodie256.jpg"],
     title: "Zach Moodie | Full-Stack Web Developer",
     description:
       "The personal and professional portfolio of Full-Stack Web Developer Zach Moodie.",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
   icons: {
     icon: [

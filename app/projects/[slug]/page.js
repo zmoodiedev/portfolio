@@ -30,7 +30,9 @@ export async function generateMetadata({ params }) {
             url,
             title,
             description: details.tagline,
-            images: [project.img.src],
+        },
+        twitter: {
+            card: 'summary_large_image',
         },
     };
 }
