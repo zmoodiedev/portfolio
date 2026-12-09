@@ -87,6 +87,9 @@ export default function RootLayout({ children }) {
         </Script>
       </head>
       <body>
+        {/* First stop in the tab order on every page. Each page's <main> has
+            id="main-content" and tabIndex={-1} so it can take focus. */}
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         {children}
       </body>
     </html>
