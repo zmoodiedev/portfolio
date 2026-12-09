@@ -7,7 +7,7 @@ import { scrollToElement } from '../utils/scroll';
 import { RESUME_URL } from '../data/resume';
 import './Navbar.css';
 
-const Navbar = ({ isActive, activeIndex, navItems, closeNav }) => {
+const Navbar = ({ isActive, isMobile, activeIndex, navItems, closeNav }) => {
 
     const handleNavItemClick = (event) => {
         event.preventDefault();
@@ -18,7 +18,9 @@ const Navbar = ({ isActive, activeIndex, navItems, closeNav }) => {
     };
 
     return (
-        <div id="site-menu" className={`nav-wrap ${isActive ? 'active' : ''}`}>
+        // inert takes the closed mobile menu out of the tab order the moment it
+        // closes; the CSS visibility only flips after the close animation.
+        <div id="site-menu" className={`nav-wrap ${isActive ? 'active' : ''}`} inert={isMobile && !isActive}>
             <nav id="mainNav" className={isActive ? 'active' : ''}>
                 <ul>
                     {navItems.map((item, index) => (

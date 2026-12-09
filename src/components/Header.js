@@ -10,6 +10,7 @@ const Header = ({ activeIndex, navItems }) => {
 
     const [isNavActive, setIsNavActive] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
     const headerRef = useRef(null);
     const navBtnRef = useRef(null);
 
@@ -44,13 +45,18 @@ const Header = ({ activeIndex, navItems }) => {
         return () => document.removeEventListener('keydown', onKeyDown);
     }, [isNavActive]);
 
-    // Widening past the mobile breakpoint hides the toggle, so don't leave the
-    // menu (and the inert page) stuck open.
+    // Track the mobile breakpoint: the closed menu is only inert on mobile, and
+    // widening to desktop hides the toggle, so don't leave the menu (and the
+    // inert page) stuck open.
     useEffect(() => {
-        const desktop = window.matchMedia('(min-width: 992px)');
-        const onChange = (event) => { if (event.matches) setIsNavActive(false); };
-        desktop.addEventListener('change', onChange);
-        return () => desktop.removeEventListener('change', onChange);
+        const mobile = window.matchMedia('(max-width: 991px)');
+        const sync = () => {
+            setIsMobile(mobile.matches);
+            if (!mobile.matches) setIsNavActive(false);
+        };
+        sync();
+        mobile.addEventListener('change', sync);
+        return () => mobile.removeEventListener('change', sync);
     }, []);
 
     const toggleNav = () => {
@@ -75,6 +81,7 @@ const Header = ({ activeIndex, navItems }) => {
             <NavBtn ref={navBtnRef} toggleNav={toggleNav} isActive={isNavActive} />
             <Navbar
                 isActive={isNavActive}
+                isMobile={isMobile}
                 activeIndex={activeIndex}
                 navItems={navItems}
                 closeNav={closeNav}
