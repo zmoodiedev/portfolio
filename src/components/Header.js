@@ -21,9 +21,7 @@ const Header = ({ activeIndex, navItems }) => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // While the mobile menu is open it covers the page, so make everything
-    // outside the header inert: Tab stays inside the menu and screen readers
-    // don't wander into content that's hidden behind it.
+
     useEffect(() => {
         const header = headerRef.current;
         if (!header?.parentElement) return;
@@ -32,7 +30,6 @@ const Header = ({ activeIndex, navItems }) => {
         return () => siblings.forEach((el) => { el.inert = false; });
     }, [isNavActive]);
 
-    // Escape closes the menu and puts focus back on the toggle.
     useEffect(() => {
         if (!isNavActive) return;
         const onKeyDown = (event) => {
@@ -45,9 +42,7 @@ const Header = ({ activeIndex, navItems }) => {
         return () => document.removeEventListener('keydown', onKeyDown);
     }, [isNavActive]);
 
-    // Track the mobile breakpoint: the closed menu is only inert on mobile, and
-    // widening to desktop hides the toggle, so don't leave the menu (and the
-    // inert page) stuck open.
+    
     useEffect(() => {
         const mobile = window.matchMedia('(max-width: 991px)');
         const sync = () => {

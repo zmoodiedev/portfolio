@@ -11,8 +11,7 @@ const Projects = () => {
     return (
         <>
             <SectionHead index="03" label="work" title="Selected" accent="Projects" className="reveal" />
-            {/* .reveal sits on the wrapper, not the cards: a filled scroll
-                animation would win over .project:hover's transform. */}
+
             <div className="projects-wrap reveal">
                 {projectList.map((project) => (
                     <Link

@@ -4,8 +4,6 @@ import React from 'react';
 import SectionHead from './SectionHead';
 import './About.css';
 
-/* Everything in the spec card restates the copy beside it, so it stays
-   accurate as long as the paragraphs do. */
 const profile = [
     { key: 'role', value: 'Front-end designer & developer' },
     { key: 'experience', value: '10+ years' },

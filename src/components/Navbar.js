@@ -18,8 +18,7 @@ const Navbar = ({ isActive, isMobile, activeIndex, navItems, closeNav }) => {
     };
 
     return (
-        // inert takes the closed mobile menu out of the tab order the moment it
-        // closes; the CSS visibility only flips after the close animation.
+
         <div id="site-menu" className={`nav-wrap ${isActive ? 'active' : ''}`} inert={isMobile && !isActive}>
             <nav id="mainNav" className={isActive ? 'active' : ''} aria-label="Main">
                 <ul>

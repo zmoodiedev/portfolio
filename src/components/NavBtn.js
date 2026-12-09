@@ -2,8 +2,6 @@
 
 import React, { forwardRef } from 'react';
 
-/* A real <button> so it is focusable and operable with Enter/Space; the old
-   label-wrapped hidden checkbox never received keyboard focus. */
 const NavBtn = forwardRef(({ toggleNav, isActive }, ref) => (
     <button
         ref={ref}

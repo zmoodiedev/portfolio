@@ -19,8 +19,6 @@ export default function Home() {
 
       const scrollY = window.scrollY;
 
-      // A short final section sitting at the end of the document can never
-      // reach the middle of the viewport, so pin it once we're at the bottom.
       const atBottom =
         window.innerHeight + scrollY >=
         document.documentElement.scrollHeight - 2;
@@ -56,8 +54,6 @@ export default function Home() {
     };
   }, []);
 
-  // Order and length must stay in step with the sections in MainContent —
-  // activeIndex maps section position to nav item position.
   const navItems = [
     { id: 1, name: "Intro", path: "intro" },
     { id: 2, name: "About Me", path: "aboutme" },
