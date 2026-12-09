@@ -11,6 +11,7 @@ const Header = ({ activeIndex, navItems }) => {
     const [isNavActive, setIsNavActive] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
+    const [showTitle, setShowTitle] = useState(false);
     const headerRef = useRef(null);
     const navBtnRef = useRef(null);
 
@@ -21,6 +22,17 @@ const Header = ({ activeIndex, navItems }) => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    useEffect(() => {
+        const heading = document.querySelector('#introText h1');
+        if (!heading) return;
+        const offset = headerRef.current?.offsetHeight ?? 0;
+        const observer = new IntersectionObserver(
+            ([entry]) => setShowTitle(!entry.isIntersecting && entry.boundingClientRect.top < offset),
+            { rootMargin: `-${offset}px 0px 0px 0px` }
+        );
+        observer.observe(heading);
+        return () => observer.disconnect();
+    }, []);
 
     useEffect(() => {
         const header = headerRef.current;
@@ -70,8 +82,17 @@ const Header = ({ activeIndex, navItems }) => {
 
     return (
         <header ref={headerRef} className={isScrolled ? 'scrolled' : ''}>
-            <a href="#intro" className="brand" onClick={goHome} aria-label="Zach Moodie, back to top">
-                <span className="brand-mark" aria-hidden="true">ZM</span>
+            <a
+                href="#intro"
+                className={`brand${showTitle ? ' is-visible' : ''}`}
+                onClick={goHome}
+                aria-label="Zach Moodie, back to top"
+                aria-hidden={!showTitle}
+                tabIndex={showTitle ? 0 : -1}
+            >
+                <span className="brand-title" aria-hidden="true">
+                    Hey, I&apos;m <span className="highlight">Zach</span>
+                </span>
             </a>
             <NavBtn ref={navBtnRef} toggleNav={toggleNav} isActive={isNavActive} />
             <Navbar
