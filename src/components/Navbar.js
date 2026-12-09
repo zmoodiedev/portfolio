@@ -21,7 +21,7 @@ const Navbar = ({ isActive, isMobile, activeIndex, navItems, closeNav }) => {
         // inert takes the closed mobile menu out of the tab order the moment it
         // closes; the CSS visibility only flips after the close animation.
         <div id="site-menu" className={`nav-wrap ${isActive ? 'active' : ''}`} inert={isMobile && !isActive}>
-            <nav id="mainNav" className={isActive ? 'active' : ''}>
+            <nav id="mainNav" className={isActive ? 'active' : ''} aria-label="Main">
                 <ul>
                     {navItems.map((item, index) => (
                     <li
@@ -36,7 +36,7 @@ const Navbar = ({ isActive, isMobile, activeIndex, navItems, closeNav }) => {
                     ))}
                 </ul>
             </nav>
-            <nav id="socialNav">
+            <nav id="socialNav" aria-label="Profiles and resume">
                 <ul>
                     <li className="nav-item"><a href="https://github.com/zmoodiedev" target="_blank" rel="noreferrer" aria-label="GitHub (opens in a new tab)"><FontAwesomeIcon icon={faGithub} /></a></li>
                     <li className="nav-item"><a href="https://linkedin.com/in/zachmoodie" target="_blank" rel="noreferrer" aria-label="LinkedIn (opens in a new tab)"><FontAwesomeIcon icon={faLinkedin} /></a></li>
