@@ -4,10 +4,33 @@ import localFont from "next/font/local";
 import "./globals.css";
 
 const GA_ID = "G-MXJF4Y2JQ6";
+const SITE_URL = "https://www.zachmoodie.com";
 
-/* Slightly condensed and industrial, so it reads as a quieter relative of
-   the Thunder display face rather than a generic grotesk. Barlow isn't a
-   variable font, so every weight the styles use must be listed. */
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Zach Moodie",
+      url: SITE_URL,
+      image: `${SITE_URL}/zmoodie256.jpg`,
+      jobTitle: "Front-End Designer & Developer",
+      sameAs: [
+        "https://github.com/zmoodiedev",
+        "https://linkedin.com/in/zachmoodie",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Zach Moodie",
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
+};
+
 const body = Barlow({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
@@ -44,18 +67,19 @@ const display = localFont({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://www.zachmoodie.com"),
-  title: "Zach Moodie | Full-Stack Web Developer",
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
+  title: "Zach Moodie | Front-End Designer & Developer",
   description:
-    "The personal and professional portfolio of Full-Stack Web Developer Zach Moodie.",
+    "Zach Moodie is a front-end designer and developer with 10+ years building accessible web apps, design systems, and customer-facing websites with React and Next.js.",
   openGraph: {
     type: "website",
     siteName: "Zach Moodie",
     locale: "en_US",
-    url: "https://www.zachmoodie.com",
-    title: "Zach Moodie | Full-Stack Web Developer",
+    url: SITE_URL,
+    title: "Zach Moodie | Front-End Designer & Developer",
     description:
-      "The personal and professional portfolio of Full-Stack Web Developer Zach Moodie.",
+      "Zach Moodie is a front-end designer and developer with 10+ years building accessible web apps, design systems, and customer-facing websites with React and Next.js.",
   },
   twitter: {
     card: "summary_large_image",
@@ -89,8 +113,10 @@ export default function RootLayout({ children }) {
         </Script>
       </head>
       <body>
-        {/* First stop in the tab order on every page. Each page's <main> has
-            id="main-content" and tabIndex={-1} so it can take focus. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <a href="#main-content" className="skip-link">Skip to main content</a>
         {children}
       </body>

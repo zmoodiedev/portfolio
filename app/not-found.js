@@ -6,7 +6,11 @@ import '../src/components/NotFound.css';
 export const metadata = {
     title: 'Signal Lost | Zach Moodie',
     description: "The page you're looking for doesn't exist or has moved.",
-    robots: { index: false },
+    alternates: { canonical: null },
+    openGraph: {
+        title: 'Signal Lost | Zach Moodie',
+        description: "The page you're looking for doesn't exist or has moved.",
+    },
 };
 
 const ArrowLeftIcon = () => (
