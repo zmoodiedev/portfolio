@@ -1,42 +1,11 @@
 import syftHome from "../assets/images/projects/syft/home.jpg";
-import syftPricing from "../assets/images/projects/syft/pricing.jpg";
-import syftRoadmap from "../assets/images/projects/syft/roadmap.jpg";
+import syftRecipe from "../assets/images/projects/syft/recipe.webp";
+import syftRecipeList from "../assets/images/projects/syft/recipe-list.webp";
 import syftMobile from "../assets/images/projects/syft/mobile.jpg";
 import apfaEvents from "../assets/images/projects/apfa/events.jpg";
 import apfaEvent from "../assets/images/projects/apfa/event.jpg";
-import apfaHome from "../assets/images/projects/apfa/home.jpg";
+import apfaNewEvent from "../assets/images/projects/apfa/newevent.webp";
 import apfaMobile from "../assets/images/projects/apfa/mobile.jpg";
-
-/**
- * Long-form content for the /projects/[slug] detail pages.
- *
- * Kept separate from projectList.js on purpose: projectList is imported by the
- * Projects card grid (a client component), so anything added there ships in the
- * homepage bundle. Only the detail route imports this file.
- *
- * `accent` is an "r, g, b" triplet so the CSS can build both solid colors and
- * translucent glows from a single custom property.
- *
- * `screenshots` (optional) renders a gallery after the Overview. Import each
- * image statically so Next knows its dimensions and can generate a blur
- * placeholder; nothing is cropped, so any aspect ratio works.
- *
- *   import syftHome from "../assets/images/projects/syft/home.png";
- *
- *   screenshots: [
- *       { src: syftHome, alt: "Syft recipe feed", caption: "The home feed.", device: "desktop" },
- *       { src: syftPhone, alt: "Syft recipe on a phone", device: "mobile" },
- *   ],
- *
- * `design` (optional) renders a "Design & User Experience" section before the
- * Engineering Highlights: a one-sentence `summary` plus `points`, each with a
- * `title` and `body`. Keep it to design decisions visible in the shipped
- * product.
- *
- * The first desktop shot is shown full width, the rest in a two-column grid,
- * and mobile shots in phone frames below them. Write `alt` to describe what
- * the screen shows; `caption` is visible text and can add context.
- */
 
 const projectDetails = {
 
@@ -49,8 +18,8 @@ const projectDetails = {
         repo: "https://github.com/zmoodiedev/syft",
         screenshots: [
             { src: syftHome, alt: "Syft landing page with the headline \"Find it. Save it. Cook it. Share it.\" beside an illustrated corgi in a chef's hat", caption: "The landing page: one sentence of pitch, then straight to sign-up.", device: "desktop" },
-            { src: syftPricing, alt: "Syft pricing page comparing Free, Pro Yearly, and Pro Monthly plans with a USD/CAD currency toggle", caption: "Pricing, backed by Stripe Checkout and webhooks.", device: "desktop" },
-            { src: syftRoadmap, alt: "Syft roadmap page listing shipped features beside planned ones like meal planning and grocery lists", caption: "A public roadmap of what's shipped and what's next.", device: "desktop" },
+            { src: syftRecipe, alt: "Syft recipe page showing the structured recipe details", caption: "The recipe page: clean, organized presentation of the saved recipe.", device: "desktop" },
+            { src: syftRecipeList, alt: "Syft recipe list page showing a grid of saved recipes", caption: "The recipe list: a clean, organized view of all your saved recipes.", device: "desktop" },
             { src: syftMobile, alt: "Syft landing page on a phone", caption: "Mobile landing page.", device: "mobile" },
         ],
         overview: [
@@ -160,7 +129,7 @@ const projectDetails = {
         screenshots: [
             { src: apfaEvents, alt: "apfa events page in calendar view, showing a December month grid filled with color-coded program sessions", caption: "The public calendar, color-coded by program area, with card and list views a click away.", device: "desktop" },
             { src: apfaEvent, alt: "apfa event detail page for a parent and tot drop-in, with date, time, location, and age range", caption: "Event detail with everything a parent needs before signing up.", device: "desktop" },
-            { src: apfaHome, alt: "apfa homepage hero reading \"Strengthening Family Connections in the Tri-Municipal Area\"", caption: "The homepage, rebuilt from a static brochure site.", device: "desktop" },
+            { src: apfaNewEvent, alt: "apfa new event page with a form for creating a new event", caption: "The new event form, designed for easy staff input.", device: "desktop" },
             { src: apfaMobile, alt: "apfa events page on a phone, showing the view switcher, program filters, and an event card", caption: "Events on mobile.", device: "mobile" },
         ],
         overview: [
