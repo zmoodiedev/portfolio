@@ -230,3 +230,33 @@
     font-size: 0.4em;
   }
 }
+
+/* ====================
+    RESUME BUTTON
+    Lives in #socialNav so it lands beside the icons on desktop and at the
+    bottom of the mobile menu, but sized as a compact neon button.
+======================= */
+
+#socialNav ul {
+  align-items: center;
+}
+
+#socialNav .nav-resume {
+  font-size: 1rem;
+}
+
+#socialNav .nav-resume a.btn-neon {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.75rem;
+}
+
+#socialNav .nav-resume a.btn-neon:hover {
+  color: var(--background-color);
+}
+
+@media screen and (max-width: 991px) {
+  #socialNav .nav-resume a.btn-neon {
+    font-size: 0.85rem;
+    padding: 0.8rem 1.4rem;
+  }
+}
