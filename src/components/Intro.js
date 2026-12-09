@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import SpaceBackdrop from './SpaceBackdrop';
 import './Intro.css';
 
 const BoltIcon = () => (
@@ -12,6 +13,7 @@ const BoltIcon = () => (
 const Intro = () => {
     return (
         <>
+            <SpaceBackdrop preload />
             <div className="fx-scanlines" />
             <div className="intro-gradient" />
             <div className="fx-corner fx-corner--tr" />

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import RequestedPath from '../src/components/RequestedPath';
+import SpaceBackdrop from '../src/components/SpaceBackdrop';
 import '../src/components/NotFound.css';
 
 export const metadata = {
@@ -17,7 +18,8 @@ const ArrowLeftIcon = () => (
 export default function NotFound() {
     return (
         <main className="nf" id="main-content" tabIndex={-1}>
-            <section className="nf-panel neon-panel neon-panel--space" aria-labelledby="nf-title">
+            <section className="nf-panel neon-panel" aria-labelledby="nf-title">
+                <SpaceBackdrop preload />
                 <div className="fx-scanlines" />
                 <div className="nf-gradient" />
                 <div className="fx-corner fx-corner--tr" />
@@ -26,8 +28,6 @@ export default function NotFound() {
                 <div className="nf-content">
                     <span className="status-chip status-chip--pink">Error · Signal Lost</span>
 
-                    {/* The glitch layers are decorative pseudo-elements;
-                        screen readers get the plain heading text. */}
                     <h1 className="nf-code glitch" id="nf-title" data-text="404">
                         404<span className="sr-only"> — page not found</span>
                     </h1>

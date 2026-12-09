@@ -16,16 +16,6 @@
     inset 0 0 8px rgba(0, 245, 196, 0.08);
 }
 
-/* Background image */
-#intro::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: url('../assets/images/cyber_space.png');
-  background-position: center;
-  background-size: cover;
-}
 
 .intro-gradient {
   position: absolute;

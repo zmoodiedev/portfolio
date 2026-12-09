@@ -378,14 +378,12 @@ a.btn:hover {
     inset 0 0 8px rgba(0, 245, 196, 0.08);
 }
 
-.neon-panel--space::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+/* The backdrop image itself comes from <SpaceBackdrop />; this only places it
+   behind the panel's content. */
+.space-backdrop {
   z-index: -1;
-  background-image: url('../src/assets/images/cyber_space.png');
-  background-position: center;
-  background-size: cover;
+  object-fit: cover;
+  object-position: center;
 }
 
 .fx-scanlines {
