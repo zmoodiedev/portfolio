@@ -2,41 +2,32 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import projectList from '../data/projectList';
 import './Projects.css';
 
 const Projects = () => {
-
-    const handleClick = (url) => {
-        window.open(url, '_blank', 'noopener,noreferrer');
-    };
-
-    const handleKeyDown = (e, url) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            handleClick(url);
-        }
-    };
-
     return (
         <>
-            <h2>Projects</h2>
-            <div className="projects-wrap">
+            <h2 className="reveal">Projects</h2>
+            {/* .reveal sits on the wrapper, not the cards: a filled scroll
+                animation would win over .project:hover's transform. */}
+            <div className="projects-wrap reveal">
                 {projectList.map((project) => (
-                    <div
+                    <Link
                         key={project.id}
+                        href={`/projects/${project.slug}`}
                         className={`project project-${project.id}`}
-                        onClick={() => handleClick(project.url)}
-                        onKeyDown={(e) => handleKeyDown(e, project.url)}
-                        role="link"
-                        tabIndex={0}
-                        aria-label={`View ${project.name} project`}
+                        aria-label={`View details for ${project.name}`}
                     >
                         <div className="project-scanlines" />
                         <div className="project-corner project-corner--tr" />
                         <div className="project-corner project-corner--bl" />
 
-                        <div className="project-image-panel">
+                        <div
+                            className="project-image-panel"
+                            style={{ viewTransitionName: `project-${project.slug}-image` }}
+                        >
                             <Image
                                 src={project.img}
                                 alt={project.name}
@@ -48,13 +39,13 @@ const Projects = () => {
 
                         <div className="project-info-panel">
                             <span className="project-status">{project.status}</span>
-                            <h4 className="project-name">{project.name}</h4>
+                            <h3 className="project-name">{project.name}</h3>
                             <span className="project-description">{project.description}</span>
                             <span className="project-cta">
-                                View Project <span className="project-cta-arrow">&rarr;</span>
+                                View Details <span className="project-cta-arrow">&rarr;</span>
                             </span>
                         </div>
-                    </div>
+                    </Link>
                 ))}
             </div>
         </>

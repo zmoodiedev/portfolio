@@ -1,13 +1,13 @@
 import Script from "next/script";
-import { Open_Sans } from "next/font/google";
+import { Geist } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
 const GA_ID = "G-MXJF4Y2JQ6";
 
-const openSans = Open_Sans({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-open-sans",
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -61,7 +61,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${openSans.variable} ${thunder.variable}`}>
+    <html lang="en" className={`${geist.variable} ${thunder.variable}`}>
       <head>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}

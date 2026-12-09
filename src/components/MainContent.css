@@ -1,28 +1,9 @@
-main.scroll-wrapper {
-  min-height: 100vh;
-  height: 100dvh;
-  scroll-behavior: smooth;
-}
-  
+/* The page scrolls on the document, not in an inner container. Sections size
+   to their own content instead of being forced to a viewport each, so nothing
+   gets stranded between snap points on short screens. */
+
 .scroll-section {
-  min-height: 100%;
-  scroll-snap-align: center;
   background-color: var(--background-color);
-  padding: 4rem;
-
-  &:nth-child(even) {
-    background-color: var(--background-color);
-  }
-
-}
-
-@media screen and (min-width: 992px) {
-  main.scroll-wrapper {
-    overflow-y: scroll;
-    scroll-snap-type: y mandatory;
-  }
-
-  .scroll-section {
-    padding: 8rem;
-  }
+  padding: var(--space-section);
+  scroll-margin-top: var(--header-offset);
 }

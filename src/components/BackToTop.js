@@ -3,32 +3,35 @@
 import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
+import { scrollToElement } from '../utils/scroll';
 import './BackToTop.css';
 
 const BackToTop = ({ introRef }) => {
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        const scrollEl = document.querySelector('main.scroll-wrapper') || window;
-        const handleScroll = () => {
-            const scrollTop = scrollEl === window ? window.scrollY : scrollEl.scrollTop;
-            setVisible(scrollTop > 300);
-        };
-        scrollEl.addEventListener('scroll', handleScroll);
-        return () => scrollEl.removeEventListener('scroll', handleScroll);
+        const handleScroll = () => setVisible(window.scrollY > 300);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
     const scrollToIntro = (event) => {
         event.stopPropagation();
-        if (introRef.current) {
-            introRef.current.scrollIntoView({ behavior: 'smooth' });
-        } else {
-            console.error("introRef is null");
-        }
+        scrollToElement(introRef.current);
     };
 
     return (
-        <button id="backToTop" className={visible ? 'visible' : ''} onClick={scrollToIntro}>
+        <button
+            type="button"
+            id="backToTop"
+            className={visible ? 'visible' : ''}
+            onClick={scrollToIntro}
+            aria-label="Back to top"
+            title="Back to top"
+            tabIndex={visible ? 0 : -1}
+            aria-hidden={!visible}
+        >
             <FontAwesomeIcon icon={faChevronUp} />
         </button>
     );

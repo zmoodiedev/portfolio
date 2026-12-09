@@ -9,11 +9,11 @@ import './Contact.css';
 const Contact = () => {
     return (
         <div className="contact-wrap">
-            <div className="contact-text">
+            <div className="contact-text reveal">
                 <h2>Contact Me</h2>
                 <p>I am always looking for new opportunities.<br />Whether it&apos;s a new collaboration or just to say hi, I&apos;ll try my best to respond.</p>
             </div>
-            <div className="contact-links">
+            <div className="contact-links reveal">
                 <a href="mailto:dev@zachmoodie.com" className="contact-item">
                     <FontAwesomeIcon icon={faEnvelope} />
                     <span>dev@zachmoodie.com</span>

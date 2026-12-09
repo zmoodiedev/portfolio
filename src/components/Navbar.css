@@ -4,10 +4,12 @@
   gap: 4rem;
 }
 
+/* Fluid gap so the fifth nav item doesn't overflow the header on smaller
+   desktops, and so the stacked mobile menu still fits a short viewport. */
 #mainNav ul,
 #socialNav ul {
   display: inline-flex;
-  gap: 4rem;
+  gap: clamp(1.25rem, 2.5vw, 4rem);
 }
 
 #mainNav a {
@@ -145,7 +147,7 @@
       left: -1000px;
 
       & a {
-        font-size: clamp(2rem, 1vw, 2.5rem);
+        font-size: clamp(2rem, 1.5rem + 2vw, 2.5rem);
       }
     }
 

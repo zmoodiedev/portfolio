@@ -1,8 +1,11 @@
+/* The hero is the one section that still fills the viewport. svh rather than
+   vh so the mobile URL bar collapsing doesn't change its height mid-scroll. */
 #intro {
   display: flex;
   align-items: center;
   position: relative;
   overflow: hidden;
+  min-height: 100svh;
   clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
   box-shadow:
     0 0 8px rgba(0, 245, 196, 0.4),
@@ -23,7 +26,6 @@
   background-size: cover;
   opacity: 1;
   z-index: -1;
-  background-attachment: fixed;
 }
 
 /* Section-level scanlines */
@@ -81,6 +83,7 @@
 #introText {
   position: relative;
   z-index: 3;
+  max-width: 600px;
 }
 
 #introText h1 {
@@ -88,11 +91,12 @@
   text-transform: uppercase;
 }
 
-#introText h3 {
-  font-size: 1.5rem;
-  font-weight: 200;
+#introText .intro-role {
+  line-height: 1.3;
+  font-size: var(--step-h3);
+  font-weight: 300;
   letter-spacing: .15rem;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-l);
 }
 
 #introText a.view-portfolio {
@@ -124,10 +128,6 @@
 ======================= */
 
 @media screen and (min-width: 992px) {
-  #intro {
-    padding: 8rem;
-  }
-
   .intro-gradient {
     background: linear-gradient(
       to right,
@@ -144,7 +144,6 @@
 @media screen and (max-width: 991px) {
   #intro {
     justify-content: center;
-    padding: 2rem;
     clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   }
 

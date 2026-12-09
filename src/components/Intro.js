@@ -18,8 +18,9 @@ const Intro = () => {
             <div className="intro-corner intro-corner--bl" />
             <div id="introText">
                 <h1>Hey, I'm<br/><span className="highlight">Zach</span></h1>
-                <h3>A Full-Stack Web Developer<br/>From Canada</h3>
-                <a href="#projects" className="view-portfolio"><BoltIcon /> Check Out My Work</a>
+                <p className="intro-role">Front-End Designer &amp; Developer</p>
+                <p>I bridge the gap between design and development, turning complex functionality into intuitive digital experiences.</p>
+                <a href="#projects" className="view-portfolio"><BoltIcon /> View My Work</a>
             </div>
         </>
     );

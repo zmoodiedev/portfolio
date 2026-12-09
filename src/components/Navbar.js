@@ -3,6 +3,7 @@
 import React from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { scrollToElement } from '../utils/scroll';
 import './Navbar.css';
 
 const Navbar = ({ isActive, activeIndex, navItems, closeNav }) => {
@@ -12,9 +13,7 @@ const Navbar = ({ isActive, activeIndex, navItems, closeNav }) => {
         closeNav();
         const targetId = event.target.getAttribute('href').slice(1);
         const targetElement = document.getElementById(targetId);
-        if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth' });
-        }
+        scrollToElement(targetElement);
     };
 
     return (
@@ -35,8 +34,8 @@ const Navbar = ({ isActive, activeIndex, navItems, closeNav }) => {
             </nav>
             <nav id="socialNav">
                 <ul>
-                    <li className="nav-item"><a href="https://github.com/zmoodiedev" target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faGithub} /></a></li>
-                    <li className="nav-item"><a href="https://linkedin.com/in/zachmoodie" target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faLinkedin} /></a></li>
+                    <li className="nav-item"><a href="https://github.com/zmoodiedev" target="_blank" rel="noreferrer" aria-label="GitHub (opens in a new tab)"><FontAwesomeIcon icon={faGithub} /></a></li>
+                    <li className="nav-item"><a href="https://linkedin.com/in/zachmoodie" target="_blank" rel="noreferrer" aria-label="LinkedIn (opens in a new tab)"><FontAwesomeIcon icon={faLinkedin} /></a></li>
                 </ul>
             </nav>
         </div>

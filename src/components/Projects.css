@@ -25,7 +25,7 @@
 .project {
   width: calc(50% - 1.25rem);
   max-width: 660px;
-  height: 280px;
+  min-height: 280px;
   position: relative;
   cursor: pointer;
   display: flex;
@@ -50,6 +50,13 @@
     inset 0 0 8px rgba(0, 245, 196, 0.08);
 }
 
+.project-3 {
+  box-shadow:
+    0 0 8px rgba(250, 160, 76, 0.4),
+    0 0 20px rgba(250, 160, 76, 0.15),
+    inset 0 0 8px rgba(250, 160, 76, 0.08);
+}
+
 /* Neon glow — hover intensify */
 .project-1:hover {
   box-shadow:
@@ -64,6 +71,14 @@
     0 0 12px rgba(0, 245, 196, 0.6),
     0 0 35px rgba(0, 245, 196, 0.3),
     inset 0 0 12px rgba(0, 245, 196, 0.12);
+  transform: translateY(-2px);
+}
+
+.project-3:hover {
+  box-shadow:
+    0 0 12px rgba(250, 160, 76, 0.6),
+    0 0 35px rgba(250, 160, 76, 0.3),
+    inset 0 0 12px rgba(250, 160, 76, 0.12);
   transform: translateY(-2px);
 }
 
@@ -122,6 +137,10 @@
   color: var(--highlight-color);
 }
 
+.project-3 .project-corner {
+  color: var(--tertiary-color);
+}
+
 /* Corner flicker on hover */
 .project:hover .project-corner {
   animation: border-flicker 2s linear infinite;
@@ -135,7 +154,7 @@
   position: relative;
   width: 45%;
   min-width: 45%;
-  height: 100%;
+  min-height: 100%;
   overflow: hidden;
 }
 
@@ -190,7 +209,7 @@
 
 .project-name {
   color: var(--text-color);
-  font-size: 2.8rem;
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.8rem);
   font-family: var(--font-thunder), 'Thunder', sans-serif;
   font-weight: 400;
   line-height: 1.1;
@@ -204,6 +223,10 @@
 
 .project-2:hover .project-name {
   color: var(--highlight-color);
+}
+
+.project-3:hover .project-name {
+  color: var(--tertiary-color);
 }
 
 .project-description {
@@ -262,11 +285,7 @@
   .project {
     width: 100%;
     max-width: 700px;
-    height: 250px;
-  }
-
-  .project-name {
-    font-size: 2.4rem;
+    min-height: 250px;
   }
 
   .project-info-panel {
@@ -302,10 +321,6 @@
   .project-info-panel {
     width: 100%;
     padding: 0.5rem 1.5rem 1.5rem;
-  }
-
-  .project-name {
-    font-size: 2.2rem;
   }
 
   .project-corner--tr {

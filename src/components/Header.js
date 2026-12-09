@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './Navbar';
 import NavBtn from './NavBtn';
 import './Header.css';
@@ -8,6 +8,14 @@ import './Header.css';
 const Header = ({ activeIndex, navItems }) => {
 
     const [isNavActive, setIsNavActive] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => setIsScrolled(window.scrollY > 40);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     const toggleNav = () => {
         setIsNavActive(prev => !prev);
@@ -18,7 +26,7 @@ const Header = ({ activeIndex, navItems }) => {
     }
 
     return (
-        <header>
+        <header className={isScrolled ? 'scrolled' : ''}>
             <Navbar
                 isActive={isNavActive}
                 activeIndex={activeIndex}
