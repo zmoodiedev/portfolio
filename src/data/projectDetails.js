@@ -24,7 +24,7 @@ const projectDetails = {
         ],
         overview: [
             "Syft is the project that came out of being annoyed at recipe blogs. The recipe is four hundred words down the page, behind an autoplaying video and three ad breaks, and it disappears entirely if the site goes down. I wanted a single place that held the recipe itself.",
-            "Paste a URL and a headless browser fetches the page, a parser extracts the actual ingredients and steps, and the result lands in your collection as structured data. Point the camera at a handwritten index card instead and a vision model transcribes it into the same shape.",
+            "Paste a URL and Syft fetches the page, a parser extracts the actual ingredients and steps, and the result lands in your collection as structured data. Point the camera at a handwritten index card instead and a vision model transcribes it into the same shape.",
             "From there it's social. Profiles, friends, shareable links for individual recipes, and push notifications when someone you follow adds something. It's the longest-running project here and still the one that gets the most new work.",
         ],
         stack: [
@@ -38,7 +38,7 @@ const projectDetails = {
             },
             {
                 group: "Integrations",
-                items: ["Claude API", "Stripe", "Puppeteer", "Cheerio", "Web Push"],
+                items: ["Claude API", "Stripe", "Cheerio", "Web Push"],
             },
             {
                 group: "Tooling",
@@ -102,11 +102,11 @@ const projectDetails = {
         engineering: [
             {
                 title: "Scraping sites that don't want to be scraped",
-                body: "Recipe sites actively fight extraction. The importer drives a stealth-configured headless browser to render the page as a real client would, then hands the DOM to Cheerio for parsing — enough to get through client-rendered content and interstitials that a plain HTTP fetch returns nothing useful for.",
+                body: "Every recipe site is built differently, and some actively fight extraction. The importer reads a page's structured recipe data when it's there, falls back to parsing the HTML with Cheerio, and hands the page text to Claude when neither finds a recipe. If a site refuses the request entirely, you can paste the copied text instead and get the same structured recipe.",
             },
             {
                 title: "Rate limiting the expensive routes",
-                body: "Scraping and vision calls cost real money and real time per request. Upstash Redis fronts those endpoints with rate limiting so a script pointed at the public API can't run up an API bill or saturate the browser pool.",
+                body: "Scraping and vision calls cost real money and real time per request. Upstash Redis fronts those endpoints with rate limiting and daily caps per user, so one account or a runaway script can't run up the API bill.",
             },
             {
                 title: "Billing state driven by webhooks, not the client",
