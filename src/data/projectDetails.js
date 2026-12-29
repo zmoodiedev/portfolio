@@ -17,7 +17,7 @@ const projectDetails = {
         timeline: "Mar 2025 – present",
         repo: "https://github.com/zmoodiedev/syft",
         screenshots: [
-            { src: syftHome, alt: "Syft landing page with the headline \"Find it. Save it. Cook it. Share it.\" beside an illustrated corgi in a chef's hat", caption: "The landing page: one sentence of pitch, then straight to sign-up.", device: "desktop" },
+            { src: syftHome, alt: "Syft landing page with the headline \"Your recipes, minus the clutter.\" beside a banana bread recipe card and an illustrated corgi in a chef's hat", caption: "The landing page: one sentence of pitch, then straight to sign-up.", device: "desktop" },
             { src: syftRecipe, alt: "Syft recipe page showing the structured recipe details", caption: "The recipe page: clean, organized presentation of the saved recipe.", device: "desktop" },
             { src: syftRecipeList, alt: "Syft recipe list page showing a grid of saved recipes", caption: "The recipe list: a clean, organized view of all your saved recipes.", device: "desktop" },
             { src: syftMobile, alt: "Syft landing page on a phone", caption: "Mobile landing page.", device: "mobile" },

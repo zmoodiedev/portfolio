@@ -168,19 +168,6 @@
   transform: scale(1.05);
 }
 
-/* Gradient bleeding into info panel */
-.project-image-gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    transparent 60%,
-    var(--light-background) 100%
-  );
-  z-index: 1;
-  pointer-events: none;
-}
-
 /* ====================
     INFO PANEL
 ======================= */
@@ -315,17 +302,9 @@
     flex-shrink: 0;
   }
 
-  .project-image-gradient {
-    background: linear-gradient(
-      to bottom,
-      transparent 40%,
-      var(--light-background) 100%
-    );
-  }
-
   .project-info-panel {
     width: 100%;
-    padding: 0.5rem 1.5rem 1.5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
   }
 
   .project-corner--tr {

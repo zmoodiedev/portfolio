@@ -214,14 +214,6 @@
   object-position: center;
 }
 
-.pd-hero-gradient {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(to right, var(--light-background) 0%, transparent 60%);
-}
-
 /* ====================
     META ROW
 ======================= */
@@ -645,11 +637,7 @@
   }
 
   .pd-hero-image {
-    height: 220px;
-  }
-
-  .pd-hero-gradient {
-    background: linear-gradient(to top, var(--light-background) 0%, transparent 70%);
+    height: clamp(220px, 34vw, 340px);
   }
 
   .pd-hero-text {

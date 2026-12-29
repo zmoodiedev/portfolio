@@ -113,7 +113,6 @@ const ProjectDetail = ({ project, details, prev, next }) => {
                         sizes="(max-width: 991px) 100vw, 45vw"
                         priority
                     />
-                    <div className="pd-hero-gradient" />
                 </div>
             </section>
 
