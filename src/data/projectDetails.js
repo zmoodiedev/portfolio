@@ -24,14 +24,9 @@ const projectDetails = {
             { src: syftMobile, alt: "Syft landing page on a phone", caption: "Mobile landing page.", device: "mobile" },
         ],
         video: {
-            heading: "Social Ad",
             src: "/videos/syft-social-ad.mp4",
             poster: syftAdPoster,
             label: "Syft social media ad, 28 seconds, with sound",
-            body: [
-                "A 28-second vertical ad for Syft's launch. It opens on the problem: you wanted banana bread, and you got pop-ups, a cookie banner, and an autoplaying video.",
-                "Paste the link into Syft and the clutter falls away. From there it runs through the rest of the app: snapping a photo of a handwritten card, sorting and searching a cookbook, scaling a recipe while you cook, and sending it to a friend.",
-            ],
         },
         overview: [
             "Syft is the project that came out of being annoyed at recipe blogs. The recipe is four hundred words down the page, behind an autoplaying video and three ad breaks, and it disappears entirely if the site goes down. I wanted a single place that held the recipe itself.",

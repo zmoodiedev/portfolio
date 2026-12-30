@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import Screenshots from './Screenshots';
 import './ProjectDetail.css';
 
 
@@ -22,42 +23,8 @@ const GithubIcon = () => (
     </svg>
 );
 
-const Screenshot = ({ shot, host, sizes }) => {
-    const isMobile = shot.device === 'mobile';
-
-    return (
-        <figure className={`pd-shot pd-shot--${isMobile ? 'mobile' : 'desktop'}`}>
-            <a
-                href={shot.src.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pd-shot-frame"
-                aria-label={`${shot.alt} (opens full-size image in a new tab)`}
-            >
-                {!isMobile && (
-                    <span className="pd-shot-chrome" aria-hidden="true">
-                        <span className="pd-shot-dots"><i /><i /><i /></span>
-                        <span className="pd-shot-url">{host}</span>
-                    </span>
-                )}
-                <Image
-                    src={shot.src}
-                    alt={shot.alt}
-                    sizes={sizes}
-                    placeholder="blur"
-                    className="pd-shot-img"
-                />
-            </a>
-            {shot.caption && <figcaption className="pd-shot-caption">{shot.caption}</figcaption>}
-        </figure>
-    );
-};
-
 const ProjectDetail = ({ project, details, prev, next }) => {
     const screenshots = details.screenshots ?? [];
-    const desktopShots = screenshots.filter((shot) => shot.device !== 'mobile');
-    const mobileShots = screenshots.filter((shot) => shot.device === 'mobile');
-    const [leadShot, ...otherShots] = desktopShots;
     const host = new URL(project.url).host;
 
     return (
@@ -133,77 +100,34 @@ const ProjectDetail = ({ project, details, prev, next }) => {
             </section>
 
             {/* ==================== OVERVIEW ==================== */}
-            <section className="pd-section reveal">
-                <h2 className="pd-heading">
-                    <span className="pd-heading-mark" />Overview
-                </h2>
-                <div className="pd-prose">
-                    {details.overview.map((para, i) => (
-                        <p key={i}>{para}</p>
-                    ))}
+            <section className={`pd-section reveal${details.video ? ' pd-overview--video' : ''}`}>
+                <div>
+                    <h2 className="pd-heading">
+                        <span className="pd-heading-mark" />Overview
+                    </h2>
+                    <div className="pd-prose">
+                        {details.overview.map((para, i) => (
+                            <p key={i}>{para}</p>
+                        ))}
+                    </div>
                 </div>
+                {details.video && (
+                    <video
+                        className="pd-video"
+                        src={details.video.src}
+                        poster={details.video.poster.src}
+                        width={details.video.poster.width}
+                        height={details.video.poster.height}
+                        aria-label={details.video.label}
+                        controls
+                        playsInline
+                        preload="none"
+                    />
+                )}
             </section>
 
             {/* ==================== SCREENSHOTS ==================== */}
-            {screenshots.length > 0 && (
-                <section className="pd-section reveal" aria-labelledby="pd-screens-heading">
-                    <h2 className="pd-heading" id="pd-screens-heading">
-                        <span className="pd-heading-mark" />Screenshots
-                    </h2>
-
-                    {leadShot && (
-                        <Screenshot shot={leadShot} host={host} sizes="(max-width: 1140px) 100vw, 1100px" />
-                    )}
-
-                    {otherShots.length > 0 && (
-                        <div className="pd-shots-grid">
-                            {otherShots.map((shot) => (
-                                <Screenshot
-                                    key={shot.src.src}
-                                    shot={shot}
-                                    host={host}
-                                    sizes="(max-width: 767px) 100vw, 540px"
-                                />
-                            ))}
-                        </div>
-                    )}
-
-                    {mobileShots.length > 0 && (
-                        <div className="pd-shots-mobile">
-                            {mobileShots.map((shot) => (
-                                <Screenshot key={shot.src.src} shot={shot} host={host} sizes="260px" />
-                            ))}
-                        </div>
-                    )}
-                </section>
-            )}
-
-            {/* ==================== VIDEO ==================== */}
-            {details.video && (
-                <section className="pd-section reveal" aria-labelledby="pd-video-heading">
-                    <h2 className="pd-heading" id="pd-video-heading">
-                        <span className="pd-heading-mark" />{details.video.heading}
-                    </h2>
-                    <div className="pd-video">
-                        <video
-                            className="pd-video-player"
-                            src={details.video.src}
-                            poster={details.video.poster.src}
-                            width={details.video.poster.width}
-                            height={details.video.poster.height}
-                            aria-label={details.video.label}
-                            controls
-                            playsInline
-                            preload="none"
-                        />
-                        <div className="pd-prose">
-                            {details.video.body.map((para) => (
-                                <p key={para}>{para}</p>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-            )}
+            {screenshots.length > 0 && <Screenshots screenshots={screenshots} host={host} />}
 
             {/* ==================== TECH STACK ==================== */}
             <section className="pd-section reveal">
