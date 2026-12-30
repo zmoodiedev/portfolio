@@ -178,6 +178,33 @@ const ProjectDetail = ({ project, details, prev, next }) => {
                 </section>
             )}
 
+            {/* ==================== VIDEO ==================== */}
+            {details.video && (
+                <section className="pd-section reveal" aria-labelledby="pd-video-heading">
+                    <h2 className="pd-heading" id="pd-video-heading">
+                        <span className="pd-heading-mark" />{details.video.heading}
+                    </h2>
+                    <div className="pd-video">
+                        <video
+                            className="pd-video-player"
+                            src={details.video.src}
+                            poster={details.video.poster.src}
+                            width={details.video.poster.width}
+                            height={details.video.poster.height}
+                            aria-label={details.video.label}
+                            controls
+                            playsInline
+                            preload="none"
+                        />
+                        <div className="pd-prose">
+                            {details.video.body.map((para) => (
+                                <p key={para}>{para}</p>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
+
             {/* ==================== TECH STACK ==================== */}
             <section className="pd-section reveal">
                 <h2 className="pd-heading">

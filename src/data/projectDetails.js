@@ -2,6 +2,7 @@ import syftHome from "../assets/images/projects/syft/home.jpg";
 import syftRecipe from "../assets/images/projects/syft/recipe.webp";
 import syftRecipeList from "../assets/images/projects/syft/recipe-list.webp";
 import syftMobile from "../assets/images/projects/syft/mobile.jpg";
+import syftAdPoster from "../assets/images/projects/syft/social-ad-poster.jpg";
 import apfaEvents from "../assets/images/projects/apfa/events.jpg";
 import apfaEvent from "../assets/images/projects/apfa/event.jpg";
 import apfaNewEvent from "../assets/images/projects/apfa/newevent.webp";
@@ -22,6 +23,16 @@ const projectDetails = {
             { src: syftRecipeList, alt: "Syft recipe list page showing a grid of saved recipes", caption: "The recipe list: a clean, organized view of all your saved recipes.", device: "desktop" },
             { src: syftMobile, alt: "Syft landing page on a phone", caption: "Mobile landing page.", device: "mobile" },
         ],
+        video: {
+            heading: "Social Ad",
+            src: "/videos/syft-social-ad.mp4",
+            poster: syftAdPoster,
+            label: "Syft social media ad, 28 seconds, with sound",
+            body: [
+                "A 28-second vertical ad for Syft's launch. It opens on the problem: you wanted banana bread, and you got pop-ups, a cookie banner, and an autoplaying video.",
+                "Paste the link into Syft and the clutter falls away. From there it runs through the rest of the app: snapping a photo of a handwritten card, sorting and searching a cookbook, scaling a recipe while you cook, and sending it to a friend.",
+            ],
+        },
         overview: [
             "Syft is the project that came out of being annoyed at recipe blogs. The recipe is four hundred words down the page, behind an autoplaying video and three ad breaks, and it disappears entirely if the site goes down. I wanted a single place that held the recipe itself.",
             "Paste a URL and Syft fetches the page, a parser extracts the actual ingredients and steps, and the result lands in your collection as structured data. Point the camera at a handwritten index card instead and a vision model transcribes it into the same shape.",

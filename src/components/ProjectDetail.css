@@ -390,6 +390,27 @@
 }
 
 /* ====================
+    VIDEO
+======================= */
+
+.pd-video {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.pd-video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--light-background);
+  border: 1px solid rgba(var(--accent), 0.25);
+  border-radius: 16px;
+  box-shadow: 0 0 12px rgba(var(--accent), 0.12);
+}
+
+/* ====================
     TECH STACK
 ======================= */
 
@@ -661,6 +682,15 @@
 
   .pd-shots-mobile .pd-shot {
     width: calc(50% - var(--space-l) / 2);
+  }
+
+  .pd-video {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-video-player {
+    max-width: 300px;
+    margin-inline: auto;
   }
 
   .pd-shot-url {
